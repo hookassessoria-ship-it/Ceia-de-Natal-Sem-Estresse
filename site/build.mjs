@@ -19,7 +19,7 @@ let cfg;
 try { cfg = JSON.parse(fs.readFileSync(path.join(RAIZ, 'site.config.json'), 'utf8')); }
 catch (e) { falhar(['Não consegui ler site.config.json: ' + e.message]); }
 
-const OBRIGATORIOS = ['CHECKOUT_URL', 'PIXEL_ID', 'PROMO_END', 'PROMO_PRICE', 'REGULAR_PRICE', 'GUARANTEE_DAYS', 'BONUS_RELEASE_DAY', 'SUPPORT_EMAIL', 'SITE_URL'];
+const OBRIGATORIOS = ['CHECKOUT_URL', 'PIXEL_ID', 'PRICE', 'GUARANTEE_DAYS', 'BONUS_RELEASE_DAY', 'SUPPORT_EMAIL', 'SITE_URL'];
 const vazio = (v) => v === undefined || v === null || String(v).trim() === '';
 const erros = [];
 for (const k of OBRIGATORIOS) if (vazio(cfg[k])) erros.push(`Campo obrigatório vazio em site.config.json: ${k}`);
@@ -29,18 +29,15 @@ if (cfg.SHOW_BONUS_VALUES) {
     if (vazio(cfg.BONUS_VALUES?.[b])) erros.push(`SHOW_BONUS_VALUES está true, mas falta BONUS_VALUES.${b}`);
   }
 }
-if (!vazio(cfg.PROMO_END) && isNaN(Date.parse(cfg.PROMO_END))) erros.push('PROMO_END inválido. Use o formato 2026-11-30T23:59:59-03:00');
 if (!vazio(cfg.CHECKOUT_URL) && !/^https:\/\//.test(cfg.CHECKOUT_URL)) erros.push('CHECKOUT_URL precisa começar com https://');
 if (!vazio(cfg.PIXEL_ID) && !/^\d{10,20}$/.test(cfg.PIXEL_ID)) erros.push('PIXEL_ID precisa ter só números');
-for (const k of ['PROMO_PRICE', 'REGULAR_PRICE']) if (!vazio(cfg[k]) && !/^\d+,\d{2}$/.test(cfg[k])) erros.push(`${k} precisa estar no formato 19,90`);
+for (const k of ['PRICE']) if (!vazio(cfg[k]) && !/^\d+,\d{2}$/.test(cfg[k])) erros.push(`${k} precisa estar no formato 19,90`);
 if (erros.length) falhar(erros);
 
 // ---------- 2. valores derivados ----------
 const num = (s) => Number(String(s).replace('.', '').replace(',', '.'));
 const brl = (n) => n.toFixed(2).replace('.', ',');
-const fim = new Date(cfg.PROMO_END);
-const fimLabel = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'America/Sao_Paulo' }).format(fim);
-const somaSeparados = brl(num(cfg.REGULAR_PRICE) + ['brincadeiras', 'sobras', 'economica', 'ceia_medida'].reduce((t, b) => t + num(cfg.BONUS_VALUES?.[b] || '0'), 0));
+const somaSeparados = brl(num(cfg.PRICE) + ['brincadeiras', 'sobras', 'economica', 'ceia_medida'].reduce((t, b) => t + num(cfg.BONUS_VALUES?.[b] || '0'), 0));
 
 const pixel = `<!-- Meta Pixel Code -->
 <script>
@@ -70,17 +67,11 @@ src="https://www.facebook.com/tr?id=${cfg.PIXEL_ID}&ev=PageView&noscript=1"
 
 const siteJs = `<script>window.SITE=${JSON.stringify({
   checkoutUrl: cfg.CHECKOUT_URL,
-  promoEnd: cfg.PROMO_END,
-  promoPrice: cfg.PROMO_PRICE,
-  regularPrice: cfg.REGULAR_PRICE,
-  installments: cfg.INSTALLMENTS_TEXT || '',
 })};</script>`;
 
 const tokens = {
   CHECKOUT_URL: cfg.CHECKOUT_URL,
-  PROMO_PRICE: cfg.PROMO_PRICE,
-  REGULAR_PRICE: cfg.REGULAR_PRICE,
-  PROMO_END_LABEL: fimLabel,
+  PRICE: cfg.PRICE,
   GUARANTEE_DAYS: cfg.GUARANTEE_DAYS,
   BONUS_RELEASE_DAY: cfg.BONUS_RELEASE_DAY,
   SUPPORT_EMAIL: cfg.SUPPORT_EMAIL,
@@ -142,7 +133,7 @@ fs.mkdirSync(DIST, { recursive: true });
 copiar(SRC, DIST);
 
 // ---------- 4. controle de qualidade do que foi publicado ----------
-const PROIBIDOS = [/(?<![0-9])3 bônus|três bônus/i, /PREENCHER/i, /lorem/i, /XXX/, /TODO/, /1152510153974851/, /álcool/i, /alcool/i, /alcoólica/i, /\{\{[A-Z_]+\}\}/, /<!--@[A-Z_]+@-->/, /fonts\.googleapis\.com/, /ViewContent|InitiateCheckout|'Purchase'|AddToCart/];
+const PROIBIDOS = [/(?<![0-9])3 bônus|três bônus/i, /Black Friday/i, /39,90/, /contagem regressiva|termina em|só hoje|últimas vagas|até 30\/11/i, /PREENCHER/i, /lorem/i, /XXX/, /TODO/, /1152510153974851/, /álcool/i, /alcool/i, /alcoólica/i, /\{\{[A-Z_]+\}\}/, /<!--@[A-Z_]+@-->/, /fonts\.googleapis\.com/, /ViewContent|InitiateCheckout|'Purchase'|AddToCart/];
 const achados = [];
 const varrer = (dir) => {
   for (const nome of fs.readdirSync(dir)) {
@@ -151,6 +142,7 @@ const varrer = (dir) => {
     if (!/\.(html|css|js|json|txt|xml|svg)$/.test(f)) continue;
     const t = fs.readFileSync(f, 'utf8');
     for (const re of PROIBIDOS) if (re.test(t)) achados.push(`${path.relative(DIST, f)} contém ${re}`);
+    if (!/^oferta\.html$/.test(path.relative(DIST, f)) && /kirvano/i.test(t)) achados.push(`${path.relative(DIST, f)} ainda fala da Kirvano`);
   }
 };
 varrer(DIST);
@@ -160,4 +152,4 @@ for (const nome of fs.readdirSync(DIST).filter((n) => n.endsWith('.html'))) {
 }
 if (achados.length) falhar(achados);
 
-console.log(`✔ Build ok → dist/ (Pixel ${cfg.PIXEL_ID}, promoção até ${fimLabel}, valores dos bônus ${cfg.SHOW_BONUS_VALUES ? 'visíveis' : 'ocultos'})`);
+console.log(`✔ Build ok → dist/ (Pixel ${cfg.PIXEL_ID}, R$ ${cfg.PRICE}, checkout ${cfg.CHECKOUT_URL}, valores dos bônus ${cfg.SHOW_BONUS_VALUES ? 'visíveis' : 'ocultos'})`);

@@ -1,12 +1,10 @@
 {
   "_leia": "Configuração do site. Campos marcados como obrigatórios no build.mjs não podem ficar vazios: se ficarem, o build falha e diz qual falta.",
 
-  "CHECKOUT_URL": "https://pay.kirvano.com/e177a725-2727-467b-95b4-c103115eae60",
+  "CHECKOUT_URL": "https://pay.cakto.com.br/jj85xoe",
   "PIXEL_ID": "1205067451580311",
 
-  "PROMO_END": "2026-11-30T23:59:59-03:00",
-  "PROMO_PRICE": "19,90",
-  "REGULAR_PRICE": "39,90",
+  "PRICE": "29,90",
   "INSTALLMENTS_TEXT": "",
 
   "GUARANTEE_DAYS": "7",

@@ -18,10 +18,7 @@
 <!-- Fim Pixel da Utmify -->
 
 <!--@SITE@-->
-<script>
-(function(){var d=document.documentElement;d.classList.add('js');
-try{if(Date.now()>=new Date(window.SITE.promoEnd).getTime())d.classList.add('pos-promo');}catch(e){}})();
-</script>
+<script>document.documentElement.classList.add('js');</script>
 
 <title>Ceia de Natal Sem Estresse + 4 bônus | Cantinho do Lar</title>
 <meta name="description" content="Guia digital em PDF com 3 cardápios para 8 a 10 pessoas, listas de compras, cronograma hora a hora e 30 receitas, mais 4 bônus, com a adaptação para ceias de 2 a 5 pessoas. Acesso por e-mail e garantia de {{GUARANTEE_DAYS}} dias.">
@@ -69,10 +66,6 @@ p{margin:0}
 .icon{width:1.2em;height:1.2em;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .nw{white-space:nowrap}
 .riscado{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:rgba(166,66,30,.75)}
-/* promoção: [data-promo] só durante a Black Friday; [data-regular] só depois */
-[data-regular]{display:none!important}
-.pos-promo [data-promo]{display:none!important}
-.pos-promo [data-regular]{display:revert!important}
 
 /* ícone em ficha */
 .ic{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:var(--r-sm);background:var(--peach-100);color:var(--teal);box-shadow:inset 0 0 0 1.5px var(--peach-200)}
@@ -105,18 +98,14 @@ main{overflow-x:clip}
 .centro{text-align:center}
 .centro .overline{justify-content:center}
 
-/* barra de progresso, topo e faixa Black Friday */
+/* barra de progresso e topo */
 .progresso{position:fixed;top:0;left:0;right:0;height:3px;z-index:70;pointer-events:none}
 .progresso i{display:block;height:100%;background:var(--peach);transform:scaleX(0);transform-origin:0 50%}
 .topbar{background:var(--teal-900);color:#FFF4E3;height:48px;display:flex;align-items:center;justify-content:center;position:relative;z-index:2}
 .brand{display:inline-flex;align-items:center;gap:9px;color:inherit;text-decoration:none;font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.06rem}
 .brand svg{width:24px;height:24px}
-.faixa-bf{display:flex;align-items:center;justify-content:center;gap:10px;padding:9px 16px;background:linear-gradient(90deg,#141414,#2a1d16 50%,#141414);color:#FFF4E3;font-size:.84rem;font-weight:700;text-align:center;line-height:1.3}
-.faixa-bf__mais{display:none}
-.faixa-bf b{color:var(--peach);font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-.pulso{position:relative;display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--peach);flex:none}
-.pulso::after{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(242,184,128,.7);animation:pulso 1.8s ease-out infinite;will-change:transform,opacity}
-@keyframes pulso{0%{transform:scale(1);opacity:.8}70%{transform:scale(3.2);opacity:0}100%{transform:scale(3.2);opacity:0}}
+.presente__como{max-width:720px;margin:28px auto 0;padding:18px 20px;border-radius:var(--r-sm);background:#fff;border:1px solid var(--line);display:grid;gap:10px;color:var(--ink-2)}
+.presente__como strong{color:var(--ink)}
 
 /* botão */
 .btn{position:relative;display:flex;align-items:center;justify-content:center;gap:.5em;width:100%;min-height:62px;padding:16px 18px;border:0;cursor:pointer;border-radius:999px;background:var(--cta);color:#fff;font:800 clamp(1.02rem,4.3vw,1.16rem)/1.15 "Nunito",system-ui,sans-serif;white-space:nowrap;text-decoration:none;text-align:center;box-shadow:0 14px 26px -14px rgba(166,66,30,.85),inset 0 -3px 0 rgba(0,0,0,.14);transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease;overflow:hidden;isolation:isolate;-webkit-tap-highlight-color:transparent}
@@ -143,7 +132,6 @@ main{overflow-x:clip}
 .chip .icon{width:15px;height:15px}
 .chip--claro{background:var(--paper);border:1px solid var(--line);color:var(--teal);box-shadow:0 6px 16px -10px rgba(42,37,34,.4)}
 .chip--claro .icon{color:var(--cta)}
-.chip--bf{background:#161616;color:var(--peach);animation:bate 2.6s ease-in-out infinite}
 @keyframes bate{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
 .hero h1{margin-top:16px}
 .hero .lead{margin-top:14px;font-size:1.08rem;line-height:1.55;color:var(--ink-2)}
@@ -215,7 +203,6 @@ main{overflow-x:clip}
 .oferta-sec .wrap{position:relative;z-index:1}
 .ticket{position:relative;scroll-margin-top:18px;margin:30px auto 0;max-width:540px;background:var(--cream);color:var(--ink);border-radius:var(--r);box-shadow:0 40px 70px -36px rgba(0,0,0,.75);border:1px solid rgba(201,164,92,.55)}
 .ticket__topo{padding:22px 18px 18px;text-align:center}
-.ticket__topo .chip--bf{margin-bottom:12px}
 .ticket__topo h3{font-size:1.45rem}
 .ticket__topo p{margin-top:6px;font-size:.92rem;color:var(--ink-2);font-weight:600}
 .ticket__kit{max-width:250px;margin:16px auto 0}
@@ -239,12 +226,6 @@ main{overflow-x:clip}
 .preco__valor strong{font-size:4.8rem;font-weight:700;letter-spacing:-.03em}
 .preco__info{margin-top:8px;font-size:.92rem;font-weight:700;color:var(--ink-2)}
 .preco__parcelas{margin-top:4px;font-size:.92rem;font-weight:800;color:var(--teal)}
-.contagem{margin:16px 18px 0;padding:14px 10px 12px;border-radius:var(--r-sm);background:#161616;color:#FFF4E3;text-align:center}
-.contagem p{font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--peach)}
-.contagem__nums{display:flex;justify-content:center;gap:6px;margin-top:8px}
-.contagem__nums span{display:flex;flex-direction:column;align-items:center;width:62px;padding:6px 0;border-radius:12px;background:rgba(255,244,227,.08)}
-.contagem__nums b{font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:1.6rem;line-height:1;font-variant-numeric:tabular-nums}
-.contagem__nums small{margin-top:3px;font-size:.64rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,244,227,.72)}
 .ticket .btn{margin:18px 18px 0;width:calc(100% - 36px)}
 .ticket__selos{list-style:none;margin:16px 18px 0;padding:0;display:grid;gap:8px}
 .ticket__selos li{display:flex;gap:10px;align-items:center;font-size:.9rem;font-weight:700;color:var(--ink-2)}
@@ -355,12 +336,11 @@ main{overflow-x:clip}
   .hero .trust li,.final .trust li{flex-direction:row;justify-content:center;text-align:left;font-size:.86rem}
   .hero .trust br,.final .trust br{display:none}
   .numeros{grid-template-columns:repeat(4,1fr)}
-  .faixa-bf__mais{display:inline}
   .cards{grid-template-columns:1fr 1fr}
   .ticket__topo,.preco{padding-left:30px;padding-right:30px}
   .inclui{padding-left:30px;padding-right:30px}
   .ticket__total{margin-left:30px;margin-right:30px}
-  .contagem,.ticket__selos,.garantia{margin-left:30px;margin-right:30px}
+  .ticket__selos,.garantia{margin-left:30px;margin-right:30px}
   .ticket .btn{margin-left:30px;margin-right:30px;width:calc(100% - 60px)}
   .depo-mini__lista{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);grid-auto-columns:auto;overflow:visible;margin:20px 0 0;padding:0}
   .depo-mini .pontos{display:none}
@@ -452,7 +432,6 @@ main{overflow-x:clip}
 <header class="topbar" id="topo">
   <a class="brand" href="#topo" aria-label="Cantinho do Lar, voltar ao topo"><svg aria-hidden="true"><use href="#i-house"/></svg><span>Cantinho do Lar</span></a>
 </header>
-<div class="faixa-bf" data-promo><span class="pulso" aria-hidden="true"></span><span><b>Black Friday</b> · R$ {{PROMO_PRICE}} até {{PROMO_END_LABEL}}<span class="faixa-bf__mais"> · guia + 4 bônus</span></span></div>
 
 <main id="conteudo">
 
@@ -461,14 +440,12 @@ main{overflow-x:clip}
     <div class="wrap hero__grid">
       <div>
         <div class="hero__selos">
-          <span class="chip chip--claro"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Guia em PDF + 4 bônus</span>
-          <span class="chip chip--bf" data-promo>Black Friday</span>
+          <span class="chip chip--claro"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Ceia de Natal Sem Estresse · guia em PDF + 4 bônus</span>
         </div>
-        <h1 id="titulo">Ceia de Natal <em>sem estresse</em></h1>
-        <p class="lead"><strong>Cardápio, lista de compras e cronograma prontos</strong> para 8 a 10 pessoas. Você planeja tudo em uma tarde e chega ao dia 24 com tempo para a família.</p>
-        <p class="hero__preco" data-promo><strong>R$ {{PROMO_PRICE}}</strong><span>Black Friday até {{PROMO_END_LABEL}} · <span class="nw">com 4 bônus</span></span></p>
-        <p class="hero__preco" data-regular><strong>R$ {{REGULAR_PRICE}}</strong><span>guia + 4 bônus · <span class="nw">pagamento único</span></span></p>
-        <a class="btn" href="#oferta" data-ir-oferta id="cta-hero">Quero o guia<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
+        <h1 id="titulo">É dia 23 e a lista de compras ainda está só na <em>sua cabeça</em>?</h1>
+        <p class="lead">O cardápio, a lista e o que fazer em cada hora do dia 24 já estão prontos. São <strong>63 páginas com 3 cardápios e 30 receitas</strong>, para 8 a 10 pessoas. Você planeja tudo em uma tarde.</p>
+        <p class="hero__preco"><strong>R$ {{PRICE}}</strong><span>guia + 4 bônus · <span class="nw">pagamento único</span></span></p>
+        <a class="btn" href="#oferta" data-ir-oferta id="cta-hero">Quero minha ceia organizada<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
         <ul class="trust" aria-label="Garantias da compra">
           <li><span class="ic ic--sm"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg></span>Acesso<br> imediato</li>
           <li><span class="ic ic--sm"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></span>Pagamento<br> seguro</li>
@@ -494,16 +471,16 @@ main{overflow-x:clip}
         </figure>
       </div>
       <div>
-        <p class="overline" data-reveal>Você já viveu isso?</p>
-        <h2 id="dor-titulo" data-reveal>Todo ano, a mesma noite presa na <em>cozinha</em></h2>
-        <p class="lede" data-reveal>Você acorda cedo no dia 24, corre para o mercado e, na volta, percebe que esqueceu o creme de leite. Às nove da noite a casa está cheia, todo mundo conversando na sala, e você ainda no fogão.</p>
+        <p class="overline" data-reveal>Já aconteceu com você?</p>
+        <h2 id="dor-titulo" data-reveal>Todo ano, a noite do dia 24 <em>presa na cozinha</em>?</h2>
+        <p class="lede" data-reveal>Você acorda cedo, corre pro mercado e, na volta, lembra do creme de leite que ficou na prateleira. Às nove da noite a casa está cheia, todo mundo conversando na sala, e você ainda no fogão.</p>
         <ul class="pains">
-          <li data-reveal><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg></span>Não sabe quanto comprar para tanta gente</li>
-          <li data-reveal data-delay="1"><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg></span>Esquece um ingrediente e volta ao mercado na véspera</li>
-          <li data-reveal data-delay="2"><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-flame"/></svg></span>Tudo precisa ficar pronto na mesma hora, e o forno não dá conta</li>
-          <li data-reveal><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></span>Quando finalmente senta à mesa, já está exausta</li>
+          <li data-reveal><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg></span>Você fica na dúvida de quanto comprar pra tanta gente?</li>
+          <li data-reveal data-delay="1"><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg></span>Já voltou ao mercado na véspera por causa de um ingrediente?</li>
+          <li data-reveal data-delay="2"><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-flame"/></svg></span>Tudo tem que ficar pronto na mesma hora, e o forno não dá conta?</li>
+          <li data-reveal><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></span>Quando enfim senta à mesa, já está cansada demais pra aproveitar?</li>
         </ul>
-        <p class="fecho" data-reveal>O problema não é você. É fazer tudo de cabeça, na última hora.</p>
+        <p class="fecho" data-reveal>Não é falta de jeito. É fazer tudo de cabeça, na última hora. Com tudo no papel, o dia 24 fica bem mais leve.</p>
         <div class="nota" data-reveal>
           <span class="nota__tag"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Trecho do cronograma do guia</span>
           <div class="nota__row"><span class="nota__hora">18h30</span><span class="nota__txt">Seu momento: banho e arrumação, enquanto o peru assa.</span></div>
@@ -518,8 +495,8 @@ main{overflow-x:clip}
       <div class="produto__grid">
         <div>
           <p class="overline" data-reveal>O que vem no guia</p>
-          <h2 id="guia-titulo" data-reveal>Tudo o que a sua ceia precisa, <em>em um só PDF</em></h2>
-          <p class="lede" data-reveal>São 63 páginas para ler no celular ou imprimir e deixar na porta da geladeira.</p>
+          <h2 id="guia-titulo" data-reveal>Tudo o que a sua ceia precisa, <em>num PDF só</em></h2>
+          <p class="lede" data-reveal>São 63 páginas. Dá pra ler no celular ou imprimir e prender na porta da geladeira.</p>
           <ul class="numeros" aria-label="O guia em números">
             <li data-reveal><b data-contar="63">63</b><span>páginas</span></li>
             <li data-reveal data-delay="1"><b data-contar="3">3</b><span>cardápios completos</span></li>
@@ -535,12 +512,12 @@ main{overflow-x:clip}
 
       <div class="produto__baixo">
         <div class="cards">
-          <article class="card" data-reveal><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-kitchen"/></svg></span><div><h3>3 cardápios completos</h3><p>Econômico, Tradicional e Fartura, cada um para 8 a 10 pessoas.</p></div></article>
-          <article class="card" data-reveal data-delay="1"><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg></span><div><h3>Listas de compras</h3><p>Por seção do mercado, com o que comprar antes e o que deixar para a véspera.</p></div></article>
-          <article class="card" data-reveal><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span><div><h3>Cronograma do dia 17 ao 25</h3><p>Uma semana antes, três dias antes, dia 23, dia 24 hora a hora e dia 25.</p></div></article>
+          <article class="card" data-reveal><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-kitchen"/></svg></span><div><h3>3 cardápios completos</h3><p>Econômico, Tradicional ou Fartura. Você escolhe o que cabe no seu bolso, e cada um serve de 8 a 10 pessoas.</p></div></article>
+          <article class="card" data-reveal data-delay="1"><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg></span><div><h3>Listas de compras</h3><p>Separadas por seção do mercado, com o que dá pra comprar antes e o que fica pra véspera. Assim você não precisa voltar ao mercado no dia 24.</p></div></article>
+          <article class="card" data-reveal><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span><div><h3>Cronograma do dia 17 ao 25</h3><p>Uma semana antes, três dias antes, dia 23, dia 24 hora a hora e dia 25. Você sabe o que fazer em cada momento.</p></div></article>
           <article class="card" data-reveal data-delay="1"><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-chef"/></svg></span><div><h3>30 receitas completas</h3><p>Ingredientes, modo de preparo, tempo, rendimento e uma dica em cada uma.</p></div></article>
-          <article class="card" data-reveal><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg></span><div><h3>Checklist de última hora</h3><p>Velas, gelo, travessas, espaço na geladeira… e um tempinho para respirar.</p></div></article>
-          <article class="card" data-reveal data-delay="1"><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span><div><h3>Para 8 a 10 pessoas</h3><p>Mais convidados? Multiplique receitas e lista. Menos? É só dividir.</p></div></article>
+          <article class="card" data-reveal><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg></span><div><h3>Checklist de última hora</h3><p>Velas, gelo, travessas, espaço na geladeira… e um tempinho pra você respirar.</p></div></article>
+          <article class="card" data-reveal data-delay="1"><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span><div><h3>Para 8 a 10 pessoas</h3><p>Vem mais gente? Multiplique a receita e a lista. Menos? É só dividir, e o bônus Ceia na Medida ajuda nisso.</p></div></article>
         </div>
         <div class="produto__video" data-reveal>
           <figure class="video" data-video>
@@ -552,7 +529,7 @@ main{overflow-x:clip}
       </div>
 
       <div class="cta-bloco centro" style="margin-top:44px" data-reveal>
-        <a class="btn" href="#oferta" data-ir-oferta style="max-width:420px;margin:0 auto">Quero o guia<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
+        <a class="btn" href="#oferta" data-ir-oferta style="max-width:420px;margin:0 auto">Quero minha ceia organizada<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
       </div>
     </div>
   </section>
@@ -561,8 +538,8 @@ main{overflow-x:clip}
   <section class="sec sec--peach curva" id="bonus" aria-labelledby="bonus-titulo">
     <div class="wrap">
       <div class="centro">
-        <p class="overline" data-reveal>Junto com o guia</p>
-        <h2 id="bonus-titulo" data-reveal>4 bônus <em>grátis</em> para a sua ceia</h2>
+        <p class="overline" data-reveal>E não para por aí</p>
+        <h2 id="bonus-titulo" data-reveal>4 bônus <em>grátis</em> junto com o guia</h2>
       </div>
       <ul class="bonus-grid">
         <li class="bonus" data-reveal>
@@ -570,7 +547,7 @@ main{overflow-x:clip}
           <div>
             <span class="bonus__n">Bônus 1</span>
             <h3>Brincadeiras e Jogos para a Festa</h3>
-            <p>Brincadeiras e jogos para a família, amigos, adultos e jovens: 13 brincadeiras e páginas para imprimir.</p>
+            <p>Pra família e os amigos se divertirem enquanto a ceia não sai: 13 brincadeiras pra adultos e jovens, com páginas pra imprimir.</p>
             <span class="gratis"><svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg>Grátis</span>
           </div>
         </li>
@@ -579,7 +556,7 @@ main{overflow-x:clip}
           <div>
             <span class="bonus__n">Bônus 2</span>
             <h3>Receitas com as Sobras da Ceia</h3>
-            <p>O que sobrou vira refeição nova: 11 receitas e um guia de conservação.</p>
+            <p>Sobrou comida da ceia? Vira refeição nova: 11 receitas e um guia de como guardar cada coisa.</p>
             <span class="gratis"><svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg>Grátis</span>
           </div>
         </li>
@@ -588,7 +565,7 @@ main{overflow-x:clip}
           <div>
             <span class="bonus__n">Bônus 3</span>
             <h3>Ceia Econômica</h3>
-            <p>Mesa farta, conta leve: orçamento, compras e cardápio para 8 pessoas.</p>
+            <p>Mesa farta sem estourar a conta: orçamento, compras e cardápio pra 8 pessoas.</p>
             <span class="gratis"><svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg>Grátis</span>
           </div>
         </li>
@@ -597,12 +574,37 @@ main{overflow-x:clip}
           <div>
             <span class="bonus__n">Bônus 4</span>
             <h3>Ceia na Medida</h3>
-            <p>Para ceias menores: tabela de quanto comprar por pessoa (de 2 a 6), como reduzir uma receita, 2 cardápios para 4 pessoas e ajuste rápido para 2 e 5. O guia principal continua sendo para 8 a 10 pessoas.</p>
+            <p>Vai ser pouca gente? Tabela de quanto comprar por pessoa (de 2 a 6), como reduzir uma receita, 2 cardápios pra 4 pessoas e ajuste rápido pra 2 e 5. O guia principal continua sendo pra 8 a 10 pessoas.</p>
             <span class="gratis"><svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg>Grátis</span>
           </div>
         </li>
       </ul>
-      <p class="bonus-aviso" data-reveal><span class="ic ic--sm"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span><span>Os 4 bônus chegam no seu e-mail no <strong>{{BONUS_RELEASE_DAY}}º dia após a compra</strong>, com um aviso. O guia principal chega logo após o pagamento.</span></p>
+      <p class="bonus-aviso" data-reveal><span class="ic ic--sm"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span><span>O guia chega no seu e-mail logo depois do pagamento. Os 4 bônus chegam no <strong>{{BONUS_RELEASE_DAY}}º dia após a compra</strong>, com um aviso.</span></p>
+    </div>
+  </section>
+
+
+  <!-- 4b. PARA DAR DE PRESENTE -->
+  <section class="sec sec--cream curva" id="presente" aria-labelledby="presente-titulo">
+    <div class="wrap">
+      <div class="centro">
+        <p class="overline" data-reveal>Para dar de presente</p>
+        <h2 id="presente-titulo" data-reveal>Conhece alguém que vai fazer a ceia <em>pela primeira vez</em> este ano?</h2>
+        <p class="lede" data-reveal>O guia também é um presente pra quem vai receber a família neste Natal.</p>
+      </div>
+      <div class="cards" style="margin-top:28px">
+        <article class="card" data-reveal><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span><div><h3>A filha ou a nora</h3><p>Que vai receber a família em casa pela primeira vez.</p></div></article>
+        <article class="card" data-reveal data-delay="1"><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-kitchen"/></svg></span><div><h3>A amiga recém-casada</h3><p>Que vai montar a primeira ceia da casa nova.</p></div></article>
+        <article class="card" data-reveal><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-chef"/></svg></span><div><h3>A irmã de sempre</h3><p>Aquela que todo ano fica com a ceia nas costas.</p></div></article>
+        <article class="card" data-reveal data-delay="1"><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg></span><div><h3>O amigo secreto</h3><p>Uma lembrancinha que vai ser usada de verdade no dia 24.</p></div></article>
+      </div>
+      <div class="presente__como" data-reveal>
+        <p><strong>Como dar de presente:</strong> você compra, recebe o acesso no seu e-mail e encaminha o link pra pessoa. Se preferir, imprima o cardápio e a lista de compras e entregue junto com um cartão.</p>
+        <p>Os 4 bônus chegam no seu e-mail no {{BONUS_RELEASE_DAY}}º dia após a compra; é só encaminhar também. E entregue antes do dia 24, pra dar tempo de usar.</p>
+      </div>
+      <div class="cta-bloco centro" style="margin-top:28px" data-reveal>
+        <a class="btn" data-checkout href="{{CHECKOUT_URL}}" style="max-width:420px;margin:0 auto">Quero dar de presente<svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg></a>
+      </div>
     </div>
   </section>
 
@@ -632,20 +634,19 @@ main{overflow-x:clip}
       </div>
 
       <div class="centro" style="margin-top:40px">
-        <p class="overline" data-reveal>Sua oferta</p>
-        <h2 id="oferta-titulo" data-reveal>Guia completo <em>+ 4 bônus</em></h2>
+        <p class="overline" data-reveal>Tudo isso por R$ {{PRICE}}</p>
+        <h2 id="oferta-titulo" data-reveal>O guia completo <em>+ 4 bônus</em></h2>
       </div>
 
       <div class="ticket" id="oferta">
         <div class="ticket__topo">
-          <span class="chip chip--bf" data-promo>Black Friday até {{PROMO_END_LABEL}}</span>
           <h3>Ceia de Natal Sem Estresse</h3>
           <p>Guia em PDF + 4 bônus grátis</p>
           <img class="ticket__kit" src="imagens/kit-guia-bonus-540.webp" width="540" height="540" loading="lazy" decoding="async" alt="O guia Ceia de Natal Sem Estresse e as capas dos 4 bônus">
         </div>
         <div class="ticket__corte" aria-hidden="true"></div>
         <ul class="inclui">
-          <li><span class="ic ic--sm"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span><span>Ceia de Natal Sem Estresse<small>Guia em PDF, 63 páginas</small></span><!--@SE_VALORES@--><span class="valor riscado">R$ {{REGULAR_PRICE}}</span><!--@FIM_SE_VALORES@--></li>
+          <li><span class="ic ic--sm"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span><span>Ceia de Natal Sem Estresse<small>Guia em PDF, 63 páginas</small></span><!--@SE_VALORES@--><span class="valor">R$ {{PRICE}}</span><!--@FIM_SE_VALORES@--></li>
           <li><span class="ic ic--sm"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span><span>Brincadeiras e Jogos para a Festa<small>Bônus 1</small></span><span class="lado"><!--@SE_VALORES@--><span class="valor riscado">R$ {{VAL_BRINCADEIRAS}}</span><!--@FIM_SE_VALORES@--><span class="gratis">Grátis</span></span></li>
           <li><span class="ic ic--sm"><svg class="icon" aria-hidden="true"><use href="#i-chef"/></svg></span><span>Receitas com as Sobras da Ceia<small>Bônus 2</small></span><span class="lado"><!--@SE_VALORES@--><span class="valor riscado">R$ {{VAL_SOBRAS}}</span><!--@FIM_SE_VALORES@--><span class="gratis">Grátis</span></span></li>
           <li><span class="ic ic--sm"><svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg></span><span>Ceia Econômica<small>Bônus 3</small></span><span class="lado"><!--@SE_VALORES@--><span class="valor riscado">R$ {{VAL_ECONOMICA}}</span><!--@FIM_SE_VALORES@--><span class="gratis">Grátis</span></span></li>
@@ -653,29 +654,19 @@ main{overflow-x:clip}
         </ul>
         <!--@SE_VALORES@--><p class="ticket__total"><span>Valor percebido<small>os 5 e-books</small></span><span class="riscado">R$ {{VAL_TOTAL_SEPARADOS}}</span></p><!--@FIM_SE_VALORES@-->
         <div class="preco">
-          <p class="preco__de" data-promo>de <span class="riscado">R$ {{REGULAR_PRICE}}</span> por <strong>R$ {{PROMO_PRICE}}</strong></p>
-          <div class="preco__valor" data-promo aria-label="Preço de Black Friday: {{PROMO_PRICE}} reais"><small>R$</small><strong>{{PROMO_PRICE}}</strong></div>
-          <div class="preco__valor" data-regular aria-label="Preço: {{REGULAR_PRICE}} reais"><small>R$</small><strong>{{REGULAR_PRICE}}</strong></div>
-          <!--@SE_PARCELAS@--><p class="preco__parcelas" data-promo>{{INSTALLMENTS_TEXT}}</p><!--@FIM_SE_PARCELAS@-->
+          <p class="preco__de">Você paga só pelo guia. Os 4 bônus vão de presente.</p>
+          <div class="preco__valor" aria-label="Preço: {{PRICE}} reais"><small>R$</small><strong>{{PRICE}}</strong></div>
+          <!--@SE_PARCELAS@--><p class="preco__parcelas">{{INSTALLMENTS_TEXT}}</p><!--@FIM_SE_PARCELAS@-->
           <p class="preco__info">Pagamento único · guia + 4 bônus</p>
         </div>
-        <div class="contagem" id="contagem" data-promo aria-live="off">
-          <p>A Black Friday termina em</p>
-          <div class="contagem__nums">
-            <span><b data-c="d">00</b><small>dias</small></span>
-            <span><b data-c="h">00</b><small>horas</small></span>
-            <span><b data-c="m">00</b><small>min</small></span>
-            <span><b data-c="s">00</b><small>seg</small></span>
-          </div>
-        </div>
-        <a class="btn btn--grande" data-checkout href="{{CHECKOUT_URL}}">Quero o guia<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--grande" data-checkout href="{{CHECKOUT_URL}}">Quero minha ceia organizada<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <ul class="ticket__selos">
-          <li><span class="ic ic--sm"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>Acesso imediato por e-mail ao guia</li>
-          <li><span class="ic ic--sm"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></span>Pagamento seguro pela Kirvano</li>
+          <li><span class="ic ic--sm"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>O guia chega no seu e-mail logo depois do pagamento</li>
+          <li><span class="ic ic--sm"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></span>Pagamento seguro pela Cakto</li>
         </ul>
         <div class="garantia">
           <div class="selo3d"><img src="imagens/selo-garantia-7-dias.webp" width="320" height="320" loading="lazy" decoding="async" alt="Selo de garantia de {{GUARANTEE_DAYS}} dias"></div>
-          <div><h4>Garantia de {{GUARANTEE_DAYS}} dias</h4><p>Se não gostar, peça o reembolso pelo e-mail em até {{GUARANTEE_DAYS}} dias após a compra e devolvemos o valor integral.</p></div>
+          <div><h4>Garantia de {{GUARANTEE_DAYS}} dias</h4><p>Se não gostar, é só pedir o reembolso por e-mail em até {{GUARANTEE_DAYS}} dias depois da compra. Devolvemos o valor inteiro.</p></div>
         </div>
       </div>
     </div>
@@ -687,9 +678,9 @@ main{overflow-x:clip}
       <p class="overline" data-reveal>Como funciona</p>
       <h2 id="como-titulo" data-reveal>Três passos e a <em>ceia planejada</em></h2>
       <ol class="passos">
-        <li data-reveal><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg></span><div><strong>Garanta o guia</strong><span class="t">Pagamento único, pela Kirvano.</span></div></li>
-        <li data-reveal data-delay="1"><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span><div><strong>Receba no e-mail</strong><span class="t">O guia chega logo após o pagamento; os bônus, no {{BONUS_RELEASE_DAY}}º dia.</span></div></li>
-        <li data-reveal data-delay="2"><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-printer"/></svg></span><div><strong>Imprima e siga</strong><span class="t">Escolha o cardápio, leve a lista e siga o cronograma.</span></div></li>
+        <li data-reveal><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg></span><div><strong>Compre o guia</strong><span class="t">Pagamento único, pela Cakto.</span></div></li>
+        <li data-reveal data-delay="1"><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span><div><strong>Receba no e-mail</strong><span class="t">O guia chega logo depois do pagamento. Os bônus, no {{BONUS_RELEASE_DAY}}º dia.</span></div></li>
+        <li data-reveal data-delay="2"><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-printer"/></svg></span><div><strong>Imprima e siga</strong><span class="t">Escolha o cardápio, leve a lista ao mercado e siga o cronograma.</span></div></li>
       </ol>
       <div class="paginas">
         <div class="paginas__head" data-reveal>
@@ -713,23 +704,27 @@ main{overflow-x:clip}
     <div class="wrap faq-wrap">
       <div>
         <p class="overline" data-reveal>Dúvidas</p>
-        <h2 id="faq-titulo" data-reveal>Perguntas <em>frequentes</em></h2>
+        <h2 id="faq-titulo" data-reveal>Ficou alguma <em>dúvida</em>?</h2>
       </div>
       <div class="faq">
-        <details data-reveal><summary><span class="ic ic--sm"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span><span class="faq__q">Como recebo o material?</span><span class="faq__mais"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
-          <div class="resp">Logo depois da confirmação do pagamento, você recebe por e-mail o acesso para baixar o guia. Os 4 bônus são liberados no {{BONUS_RELEASE_DAY}}º dia após a compra, e você recebe um aviso por e-mail quando chegarem. São 5 PDFs no total: o guia e os 4 bônus.</div></details>
-        <details data-reveal><summary><span class="ic ic--sm"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span><span class="faq__q">Serve para ceia pequena?</span><span class="faq__mais"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
-          <div class="resp">O guia é pensado para 8 a 10 pessoas, para a família e os amigos. Para ceias menores, o bônus Ceia na Medida traz as quantidades e os cardápios para 2 a 5 pessoas: tabela de quanto comprar por pessoa, como reduzir uma receita, 2 cardápios para 4 pessoas e um ajuste rápido para 2 e 5.</div></details>
+        <details data-reveal><summary><span class="ic ic--sm"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span><span class="faq__q">Como eu recebo?</span><span class="faq__mais"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+          <div class="resp">Logo depois que o pagamento é confirmado, o acesso ao guia chega no seu e-mail. Os 4 bônus chegam no {{BONUS_RELEASE_DAY}}º dia após a compra, e você recebe um aviso quando chegarem. São 5 PDFs no total: o guia e os 4 bônus.</div></details>
+        <details data-reveal><summary><span class="ic ic--sm"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span><span class="faq__q">E se eu não tenho tempo?</span><span class="faq__mais"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+          <div class="resp">O guia foi feito pra isso: a ideia é planejar tudo em uma tarde. O cronograma começa no dia 17 e divide o trabalho em etapas (uma semana antes, três dias antes, dia 23 e o dia 24 hora a hora), pra não deixar tudo pra última hora.</div></details>
+        <details data-reveal><summary><span class="ic ic--sm"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span><span class="faq__q">Serve pra pouca gente?</span><span class="faq__mais"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+          <div class="resp">Serve. O guia é pensado pra 8 a 10 pessoas, mas o bônus Ceia na Medida é justamente pra ceias menores: tabela de quanto comprar por pessoa (de 2 a 6), como reduzir uma receita, 2 cardápios pra 4 pessoas e um ajuste rápido pra 2 e 5.</div></details>
+        <details data-reveal><summary><span class="ic ic--sm"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span><span class="faq__q">E se vier mais de 10 pessoas?</span><span class="faq__mais"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+          <div class="resp">Multiplique as receitas e a lista de compras na mesma proporção. Os cardápios são pensados pra 8 a 10 pessoas.</div></details>
+        <details data-reveal><summary><span class="ic ic--sm"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span><span class="faq__q">Dá pra ler no celular?</span><span class="faq__mais"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+          <div class="resp">Dá. Os PDFs abrem no celular, no tablet e no computador. Se preferir, imprima a lista e o cronograma pra ir riscando.</div></details>
         <details data-reveal><summary><span class="ic ic--sm"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span><span class="faq__q">Em que formato vem?</span><span class="faq__mais"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
-          <div class="resp">Em PDF, para ler na tela ou imprimir em casa. É material digital: nada é enviado pelo correio.</div></details>
-        <details data-reveal><summary><span class="ic ic--sm"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span><span class="faq__q">Consigo ler no celular?</span><span class="faq__mais"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
-          <div class="resp">Sim. Os PDFs abrem no celular, no tablet e no computador. Se preferir, imprima as listas e o cronograma para ir riscando.</div></details>
+          <div class="resp">Em PDF, pra ler na tela ou imprimir em casa. É material digital: nada é enviado pelo correio.</div></details>
+        <details data-reveal><summary><span class="ic ic--sm"><svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg></span><span class="faq__q">Posso dar de presente?</span><span class="faq__mais"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+          <div class="resp">Pode. Você compra, recebe o acesso no seu e-mail e encaminha o link pra pessoa. Também dá pra imprimir o cardápio e a lista e entregar com um cartão.</div></details>
         <details data-reveal><summary><span class="ic ic--sm"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span><span class="faq__q">E se eu não gostar?</span><span class="faq__mais"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
-          <div class="resp">Você tem {{GUARANTEE_DAYS}} dias de garantia. Mande um e-mail para <a href="mailto:{{SUPPORT_EMAIL}}">{{SUPPORT_EMAIL}}</a> informando o e-mail usado na compra e devolvemos o valor integral.</div></details>
+          <div class="resp">Você tem {{GUARANTEE_DAYS}} dias de garantia. Mande um e-mail pra <a href="mailto:{{SUPPORT_EMAIL}}">{{SUPPORT_EMAIL}}</a> com o e-mail usado na compra e devolvemos o valor inteiro.</div></details>
         <details data-reveal><summary><span class="ic ic--sm"><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg></span><span class="faq__q">Como funciona o pagamento?</span><span class="faq__mais"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
-          <div class="resp">É um pagamento único, sem mensalidade, feito na página segura da Kirvano. As formas de pagamento disponíveis aparecem no checkout.</div></details>
-        <details data-reveal><summary><span class="ic ic--sm"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span><span class="faq__q">E se eu receber mais ou menos de 10 pessoas?</span><span class="faq__mais"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
-          <div class="resp">Os cardápios são pensados para 8 a 10 pessoas. Para mais convidados, multiplique as receitas e a lista na mesma proporção; para menos, divida.</div></details>
+          <div class="resp">É um pagamento único, sem mensalidade, na página segura da Cakto. As formas de pagamento aparecem lá antes de você concluir.</div></details>
       </div>
     </div>
   </section>
@@ -746,9 +741,9 @@ main{overflow-x:clip}
       <div>
         <p class="overline" data-reveal>Este Natal</p>
         <h2 id="final-titulo" data-reveal>Sente à mesa <em>junto com eles</em></h2>
-        <p class="body" data-reveal>Cardápio, lista de compras, cronograma, receitas e 4 bônus. Uma tarde de planejamento e o dia 24 fica leve.</p>
+        <p class="body" data-reveal>Cardápio, lista de compras, cronograma, 30 receitas e 4 bônus. Você organiza tudo numa tarde e chega no dia 24 com tudo planejado.</p>
         <div data-reveal>
-          <a class="btn" href="#oferta" data-ir-oferta>Quero o guia<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
+          <a class="btn" href="#oferta" data-ir-oferta>Quero minha ceia organizada<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
           <ul class="trust" aria-label="Garantias da compra">
             <li><span class="ic ic--sm"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg></span>Acesso<br> imediato</li>
             <li><span class="ic ic--sm"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></span>Pagamento<br> seguro</li>
@@ -775,8 +770,8 @@ main{overflow-x:clip}
 </footer>
 
 <div class="sticky" id="sticky" aria-hidden="true">
-  <div class="sticky__preco"><span data-promo>Black Friday</span><span data-regular>Guia + 4 bônus</span><strong data-promo>R$ {{PROMO_PRICE}}</strong><strong data-regular>R$ {{REGULAR_PRICE}}</strong></div>
-  <a class="btn" href="#oferta" data-ir-oferta tabindex="-1">Quero o guia<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
+  <div class="sticky__preco"><span>Guia + 4 bônus</span><strong>R$ {{PRICE}}</strong></div>
+  <a class="btn" href="#oferta" data-ir-oferta tabindex="-1">Quero minha ceia<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
 </div>
 <a class="subir" id="subir" href="#topo" aria-label="Voltar ao topo" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
 <div class="cookies" id="cookies" role="region" aria-label="Aviso de cookies" hidden>
@@ -801,7 +796,7 @@ main{overflow-x:clip}
   }
   document.querySelectorAll("a[data-checkout]").forEach(function (a) { a.setAttribute("href", completar(a.getAttribute("href") || S.checkoutUrl)); });
 
-  /* ---------- botões "Quero o guia" rolam até o card de oferta ---------- */
+  /* ---------- botões da página rolam até o card de oferta ---------- */
   var ticket = document.getElementById("oferta");
   document.querySelectorAll("[data-ir-oferta]").forEach(function (a) {
     a.addEventListener("click", function (ev) {
@@ -813,26 +808,6 @@ main{overflow-x:clip}
       if (history.replaceState) history.replaceState(null, "", location.pathname + location.search + "#oferta");
     });
   });
-
-  /* ---------- promoção: preço e contagem até PROMO_END ---------- */
-  var fim = new Date(S.promoEnd).getTime();
-  var cont = document.getElementById("contagem");
-  var dois = function (n) { return n < 10 ? "0" + n : String(n); };
-  var campos = cont ? { d: cont.querySelector('[data-c="d"]'), h: cont.querySelector('[data-c="h"]'), m: cont.querySelector('[data-c="m"]'), s: cont.querySelector('[data-c="s"]') } : null;
-  var timer;
-  function tique() {
-    var resto = fim - Date.now();
-    if (!(resto > 0)) { raiz.classList.add("pos-promo"); clearInterval(timer); return; }
-    raiz.classList.remove("pos-promo");
-    if (!campos) return;
-    var t = Math.floor(resto / 1000);
-    campos.d.textContent = dois(Math.floor(t / 86400));
-    campos.h.textContent = dois(Math.floor(t % 86400 / 3600));
-    campos.m.textContent = dois(Math.floor(t % 3600 / 60));
-    campos.s.textContent = dois(t % 60);
-  }
-  tique();
-  if (!raiz.classList.contains("pos-promo")) timer = setInterval(tique, 1000);
 
   /* ---------- animações de entrada ---------- */
   var io = "IntersectionObserver" in window;

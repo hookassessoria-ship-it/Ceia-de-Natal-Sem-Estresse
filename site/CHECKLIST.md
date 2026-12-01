@@ -88,3 +88,12 @@ A Vercel roda o mesmo comando (`vercel.json`). Se um campo obrigatório estiver 
 - [ ] **Confirmar na Kirvano** que o PDF do bônus 4 está na entrega, no mesmo dia dos outros bônus (o site diz que os 4 bônus chegam no {{BONUS_RELEASE_DAY}}º dia).
 - [ ] **Número de páginas do bônus:** o site não cita (o pedido dizia 8 a 12 páginas, sem confirmação). Se quiser, é só me passar o número exato.
 - [ ] Não há dados estruturados (JSON-LD) no site, então não havia o que atualizar.
+
+## Copy nova + upsell da Cakto (branch `copy-cakto-e-upsell`)
+
+- [x] Checkout trocado para a Cakto (`https://pay.cakto.com.br/jj85xoe`, oferta "Ceia de Natal Sem Estresse", R$ 29,90).
+- [x] Black Friday, faixa do topo, contagem regressiva, "até 30/11" e "de R$ 39,90 por" removidos. O preço vem de `PRICE` no config.
+- [x] Copy da página reescrita em tom de conversa (primeira dobra: versão A) e seção nova "Para dar de presente".
+- [x] Termos, privacidade e contato falam da Cakto.
+- [x] Página `/oferta-especial` (upsell pós-compra, noindex): botões da Cakto entram nos comentários `<!-- BOTAO_CAKTO_SIM -->` e `<!-- BOTAO_CAKTO_NAO -->`.
+- [ ] A página antiga `oferta.html` (upsell da Kirvano) continua no site; apagar quando não for mais usada.

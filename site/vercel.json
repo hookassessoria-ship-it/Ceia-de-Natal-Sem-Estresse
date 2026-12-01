@@ -4,7 +4,18 @@
   "headers": [
     {
       "source": "/(imagens|videos|fontes)/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/oferta-especial",
+      "destination": "/oferta-especial.html"
     }
   ]
 }
