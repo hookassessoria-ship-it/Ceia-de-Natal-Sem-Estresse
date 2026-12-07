@@ -104,6 +104,24 @@ main{overflow-x:clip}
 .topbar{background:var(--teal-900);color:#FFF4E3;height:48px;display:flex;align-items:center;justify-content:center;position:relative;z-index:2}
 .brand{display:inline-flex;align-items:center;gap:9px;color:inherit;text-decoration:none;font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.06rem}
 .brand svg{width:24px;height:24px}
+.ancora{margin-top:18px;max-width:460px;background:#fff;border:2px solid var(--teal);border-radius:var(--r-sm);padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center}
+.ancora__titulo{grid-column:1/-1;margin:0;font-weight:800;font-size:.98rem;line-height:1.3;color:var(--teal-900)}
+.ancora div{background:var(--peach-100);border-radius:12px;padding:8px 4px}
+.ancora small{display:block;font-size:.82rem;font-weight:700;color:var(--ink-2)}
+.ancora b{display:block;font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:1.75rem;line-height:1.1;color:var(--cta)}
+.ancora span{display:block;font-size:.9rem;font-weight:800;color:var(--teal-900)}
+.hero__nota{margin:12px 0 0;font-size:.88rem;font-weight:700;color:var(--ink-2)}
+.ate-grid{display:grid;gap:14px;margin-top:24px}
+.ate-box{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sombra);text-align:center}
+.ate-box h3{font-size:1.1rem;margin-bottom:12px}
+.ate-nums{display:flex;justify-content:center;gap:8px}
+.ate-nums span{display:flex;flex-direction:column;align-items:center;min-width:64px;padding:8px 4px;border-radius:12px;background:var(--teal-900);color:#FFF4E3}
+.ate-nums b{font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:1.7rem;line-height:1;font-variant-numeric:tabular-nums}
+.ate-nums small{margin-top:4px;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,244,227,.8)}
+.termo{height:18px;border-radius:999px;background:var(--peach-100);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.termo i{display:block;height:100%;width:25%;border-radius:999px;background:linear-gradient(90deg,#2E8B57,#E0A526 55%,#C4402B) 0 0/400% 100% no-repeat}
+.termo-pct{margin:8px 0 4px;font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:1.6rem;color:var(--cta-700)}
+.termo-frase{margin:0;font-weight:700;color:var(--ink-2)}
 .presente__como{max-width:720px;margin:28px auto 0;padding:18px 20px;border-radius:var(--r-sm);background:#fff;border:1px solid var(--line);display:grid;gap:10px;color:var(--ink-2)}
 .presente__como strong{color:var(--ink)}
 
@@ -347,10 +365,12 @@ main{overflow-x:clip}
   .bonus{grid-template-columns:150px 1fr;padding:18px}
 }
 @media (min-width:900px){
+  .ate-grid{grid-template-columns:1fr 1fr;max-width:900px;margin-left:auto;margin-right:auto}
   :root{--pad:120px;--curva:56px}
   body{font-size:18.5px}
   .hero{padding:56px 0 calc(64px + var(--curva))}
   .hero__grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px;align-items:center}
+  .hero h1{font-size:clamp(2.4rem,1rem + 2.6vw,3.3rem)}
   .hero .lead{font-size:1.2rem;max-width:36ch}
   .hero .btn{width:auto;display:inline-flex;padding:18px 40px}
   .hero .trust{max-width:540px;grid-template-columns:repeat(3,auto);justify-content:start;gap:22px}
@@ -440,17 +460,17 @@ main{overflow-x:clip}
     <div class="wrap hero__grid">
       <div>
         <div class="hero__selos">
-          <span class="chip chip--claro"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Ceia de Natal Sem Estresse · guia em PDF + 4 bônus</span>
+          <span class="chip chip--claro"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Kit com 5 e-books · tudo pronto para a sua ceia</span>
         </div>
-        <h1 id="titulo">É dia 23 e a lista de compras ainda está só na <em>sua cabeça</em>?</h1>
-        <p class="lead">O cardápio, a lista e o que fazer em cada hora do dia 24 já estão prontos. São <strong>63 páginas com 3 cardápios e 30 receitas</strong>, para 8 a 10 pessoas. Você planeja tudo em uma tarde.</p>
-        <p class="hero__preco"><strong>R$ {{PRICE}}</strong><span>guia + 4 bônus · <span class="nw">pagamento único</span></span></p>
+        <h1 id="titulo">“O que eu faço na ceia?”<br> Agora você tem <em>tudo pronto</em></h1>
+        <p class="lead">São <strong>63 páginas com 3 cardápios completos, 30 receitas</strong>, listas de compras por seção e cronograma do dia 17 ao 25, mais 4 bônus grátis. Acesso imediato por e-mail, para ler no celular ou imprimir.</p>
+        <div class="ancora" aria-label="Quanto custa">
+          <p class="ancora__titulo">R$ {{PRICE}} pelo kit completo (5 PDFs), pagamento único</p>
+          <div><small>menos de</small><b>R$&nbsp;0,75</b><span>por receita</span></div>
+          <div><small>só</small><b>R$&nbsp;5,98</b><span>por e-book (5 PDFs)</span></div>
+        </div>
         <a class="btn" href="#oferta" data-ir-oferta id="cta-hero">Quero minha ceia organizada<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
-        <ul class="trust" aria-label="Garantias da compra">
-          <li><span class="ic ic--sm"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg></span>Acesso<br> imediato</li>
-          <li><span class="ic ic--sm"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></span>Pagamento<br> seguro</li>
-          <li><span class="ic ic--sm"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>Garantia<br> de {{GUARANTEE_DAYS}} dias</li>
-        </ul>
+        <p class="hero__nota">Acesso imediato no Pix ou cartão · Pagamento seguro · Garantia de {{GUARANTEE_DAYS}} dias</p>
       </div>
       <div class="hero__video">
         <figure class="video" data-video>
@@ -579,7 +599,7 @@ main{overflow-x:clip}
           </div>
         </li>
       </ul>
-      <p class="bonus-aviso" data-reveal><span class="ic ic--sm"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span><span>O guia chega no seu e-mail logo depois do pagamento. Os 4 bônus chegam no <strong>{{BONUS_RELEASE_DAY}}º dia após a compra</strong>, com um aviso.</span></p>
+      <p class="bonus-aviso" data-reveal><span class="ic ic--sm"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span><span><strong>Os 5 PDFs chegam juntos</strong>, o guia e os 4 bônus, no seu e-mail logo depois da confirmação do pagamento.</span></p>
     </div>
   </section>
 
@@ -600,10 +620,40 @@ main{overflow-x:clip}
       </div>
       <div class="presente__como" data-reveal>
         <p><strong>Como dar de presente:</strong> você compra, recebe o acesso no seu e-mail e encaminha o link pra pessoa. Se preferir, imprima o cardápio e a lista de compras e entregue junto com um cartão.</p>
-        <p>Os 4 bônus chegam no seu e-mail no {{BONUS_RELEASE_DAY}}º dia após a compra; é só encaminhar também. E entregue antes do dia 24, pra dar tempo de usar.</p>
+        <p>Os 5 PDFs chegam juntos no seu e-mail logo depois do pagamento; é só encaminhar o acesso. E entregue antes do dia 24, pra dar tempo de usar.</p>
       </div>
       <div class="cta-bloco centro" style="margin-top:28px" data-reveal>
         <a class="btn" data-checkout href="{{CHECKOUT_URL}}" style="max-width:420px;margin:0 auto">Quero dar de presente<svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4c. ATÉ A CEIA: data real (24/12, 20h, Brasília). Some depois da ceia. -->
+  <section class="sec sec--paper curva ate-ceia" id="ate-ceia" aria-labelledby="ate-titulo">
+    <div class="wrap">
+      <div class="centro">
+        <p class="overline" data-reveal>A ceia está chegando</p>
+        <h2 id="ate-titulo" data-reveal>Quanto tempo falta para a <em>sua ceia</em>?</h2>
+      </div>
+      <div class="ate-grid">
+        <div class="ate-box">
+          <h3>Faltam para a ceia (24/12, 20h)</h3>
+          <div class="ate-nums" aria-live="off">
+            <span><b data-ate="d">--</b><small>dias</small></span>
+            <span><b data-ate="h">--</b><small>horas</small></span>
+            <span><b data-ate="m">--</b><small>min</small></span>
+            <span><b data-ate="s">--</b><small>seg</small></span>
+          </div>
+        </div>
+        <div class="ate-box">
+          <h3>Termômetro do Desespero da Ceia</h3>
+          <div class="termo" role="meter" aria-label="Termômetro do Desespero da Ceia" aria-valuemin="25" aria-valuemax="99" aria-valuenow="25"><i id="termo-barra"></i></div>
+          <p class="termo-pct"><b id="termo-pct">25%</b></p>
+          <p class="termo-frase" id="termo-frase">Ainda dá tempo de planejar com calma: escolha o cardápio e faça as compras sem correria.</p>
+        </div>
+      </div>
+      <div class="cta-bloco centro" style="margin-top:28px">
+        <a class="btn" href="#oferta" data-ir-oferta style="max-width:420px;margin:0 auto">Quero minha ceia organizada<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
       </div>
     </div>
   </section>
@@ -615,18 +665,28 @@ main{overflow-x:clip}
         <h3 data-reveal>Quem já usou o guia</h3>
         <ul class="depo-mini__lista" data-trilho aria-label="Depoimentos de clientes">
           <li><figure class="depo__card">
-            <figcaption class="depo__topo"><img class="depo__foto" src="imagens/depoimentos/fernanda.webp" width="144" height="144" alt="" loading="lazy" decoding="async"><span class="depo__quem"><strong>Fernanda</strong><span class="estrelas" role="img" aria-label="Nota 5 de 5"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></span></span></figcaption>
-            <blockquote>Paguei baratinho e o conteúdo é bem direto. Já tô usando as dicas na cozinha todo dia.”</blockquote>
+            <figcaption class="depo__topo"><img class="depo__foto" src="imagens/depoimentos/fernanda.webp" width="144" height="144" alt="" loading="lazy" decoding="async"><span class="depo__quem"><strong>Fernanda Borges</strong><span class="estrelas" role="img" aria-label="Nota 5 de 5"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></span></span></figcaption>
+            <blockquote>Comprei ontem e já escolhi o cardápio. A lista de compras facilitou demais, não esqueci nada.</blockquote>
             <p class="depo__selo"><svg class="icon" aria-hidden="true"><use href="#i-circle-check"/></svg>Compra verificada</p>
           </figure></li>
           <li><figure class="depo__card">
-            <figcaption class="depo__topo"><img class="depo__foto" src="imagens/depoimentos/patricia.webp" width="144" height="144" alt="" loading="lazy" decoding="async"><span class="depo__quem"><strong>Patrícia</strong><span class="estrelas" role="img" aria-label="Nota 5 de 5"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></span></span></figcaption>
-            <blockquote>Recebi o acesso na hora e as dicas são bem práticas mesmo. Recomendo pra quem quer organizar a casa sem enrolação.</blockquote>
+            <figcaption class="depo__topo"><img class="depo__foto" src="imagens/depoimentos/patricia.webp" width="144" height="144" alt="" loading="lazy" decoding="async"><span class="depo__quem"><strong>Patrícia Silva</strong><span class="estrelas" role="img" aria-label="Nota 5 de 5"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></span></span></figcaption>
+            <blockquote>Recebi o acesso na hora e o cronograma é bem prático. Já tô me organizando sem correria.</blockquote>
             <p class="depo__selo"><svg class="icon" aria-hidden="true"><use href="#i-circle-check"/></svg>Compra verificada</p>
           </figure></li>
           <li><figure class="depo__card">
-            <figcaption class="depo__topo"><span class="depo__inicial" aria-hidden="true">R</span><span class="depo__quem"><strong>Renata</strong><span class="estrelas" role="img" aria-label="Nota 5 de 5"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></span></span></figcaption>
-            <blockquote>Comprei ontem e já comecei a organizar a cozinha. As dicas são simples e funcionam de verdade.</blockquote>
+            <figcaption class="depo__topo"><img class="depo__foto" src="imagens/depoimentos/kamilla.webp" width="144" height="144" alt="" loading="lazy" decoding="async"><span class="depo__quem"><strong>Kamilla Harada</strong><span class="estrelas" role="img" aria-label="Nota 5 de 5"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></span></span></figcaption>
+            <blockquote>Gostei bastante. As receitas são simples e o guia deixa tudo bem claro do que fazer em cada dia.</blockquote>
+            <p class="depo__selo"><svg class="icon" aria-hidden="true"><use href="#i-circle-check"/></svg>Compra verificada</p>
+          </figure></li>
+          <li><figure class="depo__card">
+            <figcaption class="depo__topo"><span class="depo__inicial" aria-hidden="true">R</span><span class="depo__quem"><strong>Renata Oliveira</strong><span class="estrelas" role="img" aria-label="Nota 5 de 5"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></span></span></figcaption>
+            <blockquote>Paguei baratinho e valeu. Já consegui planejar a ceia toda sem estresse.</blockquote>
+            <p class="depo__selo"><svg class="icon" aria-hidden="true"><use href="#i-circle-check"/></svg>Compra verificada</p>
+          </figure></li>
+          <li><figure class="depo__card">
+            <figcaption class="depo__topo"><img class="depo__foto" src="imagens/depoimentos/tatiane.webp" width="144" height="144" alt="" loading="lazy" decoding="async"><span class="depo__quem"><strong>Tatiane Pereira</strong><span class="estrelas" role="img" aria-label="Nota 5 de 5"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></span></span></figcaption>
+            <blockquote>O cronograma do dia 24 ajudou e vai ajudar muito. Dessa vez vou conseguir sentar à mesa com a família.</blockquote>
             <p class="depo__selo"><svg class="icon" aria-hidden="true"><use href="#i-circle-check"/></svg>Compra verificada</p>
           </figure></li>
         </ul>
@@ -654,14 +714,14 @@ main{overflow-x:clip}
         </ul>
         <!--@SE_VALORES@--><p class="ticket__total"><span>Valor percebido<small>os 5 e-books</small></span><span class="riscado">R$ {{VAL_TOTAL_SEPARADOS}}</span></p><!--@FIM_SE_VALORES@-->
         <div class="preco">
-          <p class="preco__de">Você paga só pelo guia. Os 4 bônus vão de presente.</p>
+          <p class="preco__de">Você paga só R$ {{PRICE}} pelo guia e recebe os 5 PDFs na hora, no seu e-mail.</p>
           <div class="preco__valor" aria-label="Preço: {{PRICE}} reais"><small>R$</small><strong>{{PRICE}}</strong></div>
           <!--@SE_PARCELAS@--><p class="preco__parcelas">{{INSTALLMENTS_TEXT}}</p><!--@FIM_SE_PARCELAS@-->
           <p class="preco__info">Pagamento único · guia + 4 bônus</p>
         </div>
         <a class="btn btn--grande" data-checkout href="{{CHECKOUT_URL}}">Quero minha ceia organizada<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <ul class="ticket__selos">
-          <li><span class="ic ic--sm"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>O guia chega no seu e-mail logo depois do pagamento</li>
+          <li><span class="ic ic--sm"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>Os 5 PDFs chegam no seu e-mail logo depois do pagamento</li>
           <li><span class="ic ic--sm"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></span>Pagamento seguro pela Cakto</li>
         </ul>
         <div class="garantia">
@@ -679,7 +739,7 @@ main{overflow-x:clip}
       <h2 id="como-titulo" data-reveal>Três passos e a <em>ceia planejada</em></h2>
       <ol class="passos">
         <li data-reveal><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg></span><div><strong>Compre o guia</strong><span class="t">Pagamento único, pela Cakto.</span></div></li>
-        <li data-reveal data-delay="1"><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span><div><strong>Receba no e-mail</strong><span class="t">O guia chega logo depois do pagamento. Os bônus, no {{BONUS_RELEASE_DAY}}º dia.</span></div></li>
+        <li data-reveal data-delay="1"><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span><div><strong>Receba no e-mail</strong><span class="t">Os 5 PDFs chegam juntos logo depois da confirmação do pagamento.</span></div></li>
         <li data-reveal data-delay="2"><span class="ic"><svg class="icon" aria-hidden="true"><use href="#i-printer"/></svg></span><div><strong>Imprima e siga</strong><span class="t">Escolha o cardápio, leve a lista ao mercado e siga o cronograma.</span></div></li>
       </ol>
       <div class="paginas">
@@ -708,7 +768,7 @@ main{overflow-x:clip}
       </div>
       <div class="faq">
         <details data-reveal><summary><span class="ic ic--sm"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span><span class="faq__q">Como eu recebo?</span><span class="faq__mais"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
-          <div class="resp">Logo depois que o pagamento é confirmado, o acesso ao guia chega no seu e-mail. Os 4 bônus chegam no {{BONUS_RELEASE_DAY}}º dia após a compra, e você recebe um aviso quando chegarem. São 5 PDFs no total: o guia e os 4 bônus.</div></details>
+          <div class="resp">Logo depois que o pagamento é confirmado, o acesso chega no seu e-mail com os 5 PDFs de uma vez: o guia e os 4 bônus. Se não encontrar, olhe também a caixa de spam.</div></details>
         <details data-reveal><summary><span class="ic ic--sm"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span><span class="faq__q">E se eu não tenho tempo?</span><span class="faq__mais"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
           <div class="resp">O guia foi feito pra isso: a ideia é planejar tudo em uma tarde. O cronograma começa no dia 17 e divide o trabalho em etapas (uma semana antes, três dias antes, dia 23 e o dia 24 hora a hora), pra não deixar tudo pra última hora.</div></details>
         <details data-reveal><summary><span class="ic ic--sm"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span><span class="faq__q">Serve pra pouca gente?</span><span class="faq__mais"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
@@ -808,6 +868,45 @@ main{overflow-x:clip}
       if (history.replaceState) history.replaceState(null, "", location.pathname + location.search + "#oferta");
     });
   });
+
+
+  /* ---------- até a ceia: contador da data real e termômetro (um só intervalo, só mexe nesses números) ---------- */
+  (function () {
+    var sec = document.getElementById("ate-ceia"); if (!sec) return;
+    var fimCeia = new Date(S.ceiaDate || "2026-12-24T20:00:00-03:00").getTime();
+    var inicio = new Date("2026-12-01T00:00:00-03:00").getTime();
+    var el = {}; ["d", "h", "m", "s"].forEach(function (k) { el[k] = sec.querySelector('[data-ate="' + k + '"]'); });
+    var barra = document.getElementById("termo-barra"), pct = document.getElementById("termo-pct"), frase = document.getElementById("termo-frase"), medidor = sec.querySelector(".termo");
+    var dois = function (n) { return n < 10 ? "0" + n : String(n); };
+    /* troca só o texto que já existe (nodeValue): não cria nem remove nós, então não acorda os scripts que observam a página */
+    var pôr = function (alvo, v) { var n = alvo.firstChild; if (!n) { alvo.appendChild(document.createTextNode(v)); return; } if (n.nodeValue !== v) n.nodeValue = v; };
+    var ultimaPct = -1, id = 0;
+    function termometro(agora, dias) {
+      var p = Math.max(0, Math.min(1, (agora - inicio) / (fimCeia - inicio)));
+      var v = Math.round(25 + 74 * p);
+      if (v === ultimaPct) return; ultimaPct = v;
+      barra.style.width = v + "%"; barra.style.backgroundSize = (10000 / v) + "% 100%";
+      pôr(pct, v + "%"); medidor.setAttribute("aria-valuenow", v);
+      pôr(frase, dias > 10 ? "Ainda dá tempo de planejar com calma: escolha o cardápio e faça as compras sem correria."
+        : dias >= 6 ? "A ceia está chegando. Hora de fechar o cardápio e a lista de compras."
+        : dias >= 3 ? "Faltam poucos dias: leve a lista pronta ao mercado e comece o cronograma."
+        : "É agora: siga o cronograma do dia 23 e o dia 24 hora a hora.");
+    }
+    function tique() {
+      var agora = Date.now(), resto = fimCeia - agora;
+      if (!(resto > 0)) { sec.hidden = true; parar(); return; }
+      var t = Math.floor(resto / 1000), dias = Math.floor(t / 86400);
+      pôr(el.d, dois(dias)); pôr(el.h, dois(Math.floor(t % 86400 / 3600)));
+      pôr(el.m, dois(Math.floor(t % 3600 / 60))); pôr(el.s, dois(t % 60));
+      termometro(agora, dias);
+    }
+    function ligar() { if (!id) { tique(); id = setInterval(tique, 1000); } }
+    function parar() { if (id) { clearInterval(id); id = 0; } }
+    tique();
+    /* o relógio só anda enquanto o bloco está na tela */
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { if (es[0].isIntersecting) ligar(); else parar(); }, { rootMargin: "100px 0px" }).observe(sec);
+    else ligar();
+  })();
 
   /* ---------- animações de entrada ---------- */
   var io = "IntersectionObserver" in window;

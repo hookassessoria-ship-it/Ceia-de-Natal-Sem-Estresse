@@ -19,7 +19,7 @@ let cfg;
 try { cfg = JSON.parse(fs.readFileSync(path.join(RAIZ, 'site.config.json'), 'utf8')); }
 catch (e) { falhar(['Não consegui ler site.config.json: ' + e.message]); }
 
-const OBRIGATORIOS = ['CHECKOUT_URL', 'PIXEL_ID', 'PRICE', 'GUARANTEE_DAYS', 'BONUS_RELEASE_DAY', 'SUPPORT_EMAIL', 'SITE_URL'];
+const OBRIGATORIOS = ['CHECKOUT_URL', 'PIXEL_ID', 'PRICE', 'GUARANTEE_DAYS', 'CEIA_DATE', 'SUPPORT_EMAIL', 'SITE_URL'];
 const vazio = (v) => v === undefined || v === null || String(v).trim() === '';
 const erros = [];
 for (const k of OBRIGATORIOS) if (vazio(cfg[k])) erros.push(`Campo obrigatório vazio em site.config.json: ${k}`);
@@ -67,13 +67,13 @@ src="https://www.facebook.com/tr?id=${cfg.PIXEL_ID}&ev=PageView&noscript=1"
 
 const siteJs = `<script>window.SITE=${JSON.stringify({
   checkoutUrl: cfg.CHECKOUT_URL,
+  ceiaDate: cfg.CEIA_DATE,
 })};</script>`;
 
 const tokens = {
   CHECKOUT_URL: cfg.CHECKOUT_URL,
   PRICE: cfg.PRICE,
   GUARANTEE_DAYS: cfg.GUARANTEE_DAYS,
-  BONUS_RELEASE_DAY: cfg.BONUS_RELEASE_DAY,
   SUPPORT_EMAIL: cfg.SUPPORT_EMAIL,
   SITE_URL: cfg.SITE_URL,
   INSTALLMENTS_TEXT: cfg.INSTALLMENTS_TEXT || '',
@@ -133,7 +133,7 @@ fs.mkdirSync(DIST, { recursive: true });
 copiar(SRC, DIST);
 
 // ---------- 4. controle de qualidade do que foi publicado ----------
-const PROIBIDOS = [/(?<![0-9])3 bônus|três bônus/i, /Black Friday/i, /39,90/, /contagem regressiva|termina em|só hoje|últimas vagas|até 30\/11/i, /PREENCHER/i, /lorem/i, /XXX/, /TODO/, /1152510153974851/, /álcool/i, /alcool/i, /alcoólica/i, /\{\{[A-Z_]+\}\}/, /<!--@[A-Z_]+@-->/, /fonts\.googleapis\.com/, /ViewContent|InitiateCheckout|'Purchase'|AddToCart/];
+const PROIBIDOS = [/(?<![0-9])3 bônus|três bônus/i, /Black Friday/i, /39,90/, /contagem regressiva|termina em|só hoje|últimas vagas|até 30\/11/i, /\dº dia após a compra|oitavo dia|BONUS_RELEASE_DAY/i, /PREENCHER/i, /lorem/i, /XXX/, /TODO/, /1152510153974851/, /álcool/i, /alcool/i, /alcoólica/i, /\{\{[A-Z_]+\}\}/, /<!--@[A-Z_]+@-->/, /fonts\.googleapis\.com/, /ViewContent|InitiateCheckout|'Purchase'|AddToCart/];
 const achados = [];
 const varrer = (dir) => {
   for (const nome of fs.readdirSync(dir)) {
